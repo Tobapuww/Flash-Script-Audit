@@ -1,0 +1,12 @@
+ 0  slot=0x85faf8 -> 0xa263a  '1443601378'
+ 1  slot=0x85fb00 -> 0xb9be4  'IFEUW8PZ5P8LWOMR'
+ 2  slot=0x85fb08 -> 0xb5c46  '3B658900ZM000000'
+ 3  slot=0x85fb10 -> 0xc39dc  '3262026302'
+ 4  slot=0x85fb18 -> 0x97353  '1894477256'
+ 5  slot=0x85fb20 -> 0x98e4d  '1346531955'
+ 6  slot=0x85fb28 -> 0x9acbb  'onmzbuxonfugjrm'
+ 7  slot=0x85fb30 -> 0x9ec50  'pv4ppve67pbqem85'
+ 8  slot=0x85fb38 -> 0xb3ca2  '224996593'
+ 9  slot=0x85fb40 -> 0xbbce8  '2952010757'
+10  slot=0x85fb48  (no rela)
+11  slot=0x85fb50  (no rela)
