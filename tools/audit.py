@@ -44,6 +44,16 @@ RULES = [
     ("whitelist-self",      rb"\xe7\x99\xbd\xe5\x90\x8d\xe5\x8d\x95\xe7\x94\xa8\xe6\x88\xb7", 2, "ransom"),
 ]
 
+# FlashClean family whitelist serials (author's "protected devices").
+# Presence of a serial AND the exit message = family fingerprint.
+FAMILY_WHITELIST = [
+    "1443601378", "IFEUW8PZ5P8LWOMR", "3B658900ZM000000", "3262026302",
+    "1894477256", "1346531955", "onmzbuxonfugjrm", "pv4ppve67pbqem85",
+    "224996593", "2952010757",
+]
+WL_EXIT_MSG = "白名单用户".encode("utf-8")  # 白名单用户 (UTF-8 bytes)
+FAMILY_NAME = "FlashClean / 闪存清理 family"
+
 SEV_NAME = {3:"FATAL", 2:"HIGH", 1:"MEDIUM"}
 CAT_NAME = {"partition_wipe":"partition_wipe", "privilege":"privilege_escalation",
             "theft":"data_theft", "exfil":"exfiltration", "anti_analysis":"anti_analysis",
@@ -67,17 +77,33 @@ def audit(path):
             for label, n, sev in findings[cat]:
                 print("   %-20s x%-4d %s" % (label, n, SEV_NAME[sev]))
                 total += sev * min(n, 5)
+    # Family fingerprint: whitelist serial + exit message => known malicious family
+    matched = [s for s in FAMILY_WHITELIST if s.encode() in b]
+    has_exit = WL_EXIT_MSG in b
+    family = None
+    if has_exit and matched:
+        family = FAMILY_NAME
+        print(" [family_marker]")
+        print("   exit_msg            present")
+        print("   whitelist_serials   %d matched: %s" % (len(matched), ", ".join(matched)))
     print("-" * 60)
     cats = set(findings.keys())
     fatal = FATAL_CATS & cats
     if fatal:
         print("VERDICT: RED - NEVER EXECUTE")
         print("reason: destructive/theft/exfil behavior:", ", ".join(sorted(fatal)))
+        if family: print("family: %s (whitelist fingerprint)" % family)
         print("score:", total)
         return "RED"
     elif "anti_analysis" in cats or "packing" in cats:
         print("VERDICT: YELLOW - SANDBOX ONLY")
         print("reason: obfuscation/anti-analysis, no direct destructive evidence")
+        if family: print("family: %s (whitelist fingerprint)" % family)
+        print("score:", total)
+        return "YELLOW"
+    elif family:
+        print("VERDICT: YELLOW - KNOWN MALICIOUS FAMILY (whitelist fingerprint)")
+        print("reason: whitelist serials + exit message matched: %s" % family)
         print("score:", total)
         return "YELLOW"
     else:
