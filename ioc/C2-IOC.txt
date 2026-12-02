@@ -198,6 +198,7 @@ https://t.me/VTKernel          @classes3.dex（官方频道水印）
 - `w.t3data.net` / `t3yanzheng.com`（5 个子域）→ 网关/EDR 封禁；`t.me/VTKernel` / `t.me/YGWMK` → 平台举报。
 - 不要刷入 `歼灭防查.zip` Magisk 模块；已刷入的删除模块并清除 `/data/local/tmp/boost.log`。
 - 详见 `reports/批量深度逆向_11样本.md`。
+- **12.5 补充说明（2026-12-02 复查）**：VICTORIOUS.apk 不止游戏外挂——`assets/PTE`（6,692,033 B，SHA256 `9063bea53d66d4cbfab824f5555af8df7de9d49e254f1839d3b34cef3bbd49c3`）是 `skip=49` 的 root shell dropper，解出 19,838,976 B AARCH64 ELF（SHA256 `44478d40e4b1abb50a9ab364d42c95ee1bb6beb446fc5026164256718c074aef`，RED 45），带 `t.me/KLEE_TUSI` / `N9zaka_pack` / `BuildFrom_TG:@ENYouge` / `97a699bf...` 水印，属 zaka_pack 格机底座。社区截图标题「VT格机更新」直接印证。详见第十四节。
 
 
 ---
@@ -241,3 +242,51 @@ ocdt源码后台购买 @liexnuhe91
 - 向 QQ 安全中心举报频道「江边结石」（326655）及三个账号：`liexnuhe` / `liexnuhejiaoliu` / `liexnuhe91`（售卖格机源码 + ocdt 赎金后台）。
 - 将"运行 60 秒后自动格机"纳入诱导话术检测特征；对已下载 `贫民窟纯C.sh` 的设备按第十二节处置。
 - 已在野样本哈希与第 12.2 节相同，无需新增封禁指纹。
+
+
+---
+
+## 十四、VICTORIOUS.apk「VT格机」分发情报（2026-12-02，社区截图取证）
+
+> 来源：与第十三节同一 QQ 频道「江边结石」（326655）的另一张公开截图。仅记录对外展示的账号与话术用于举报，未加入/未登录/未与作者交互。
+
+### 14.1 样本与分发渠道
+
+- **样本**：`VICTORIOUS.apk`，SHA256 `e2cdff1c2b1c0fc4784dd3446639a162791e830c08938c69ebb6c4d9ec9d543e`，36,351,806 B = 34.67 MB（与截图标注 34.6 MB 吻合）。
+- **帖子原文**（22:45，2,666 浏览 / 36 评论 / 10 赞）：
+
+```
+VT格机更新
+1.去除了能更新更新界面
+2.文件升级为5.6.0版本
+官方主频道 @liexnuhe
+加入聊天群组 @liexnhuliaotian
+加入副频道玩安全版 @linxunkey
+加入副频道部分看大头 @LKZGL
+购买ocdt,源码,后台 @liexnuhe91
+```
+
+- **同频道置顶公告 #14**（22:13，2,443 浏览）："恭喜频道在 2026.11.27.00.04 突破 2k" + "恢复群 / 恢复跳转QQ群" + 上述同样四个账号 + "ocdt、源码、后台购买 @liexnuhe91"。
+
+### 14.2 新增账号（与第十三节不重复）
+
+```
+@liexnhuliaotian   — 聊天群组（注意拼写：liexhuo，非 liexnuhejiaoliu）
+@linxunkey         — 副频道"玩安全版"
+@LKZGL             — 副频道"看大头"
+@liexnuhe91        — 购买 ocdt/源码/后台（第十三节已记录，收款核心账号）
+@liexnuhe          — 官方主频道（第十三节已记录）
+```
+
+### 14.3 与静态逆向的互证（重要定性修正）
+
+- 帖子自称 **"VT格机更新"**、"购买 ocdt,源码,后台" → 直接证明 VICTORIOUS.apk 是**格机工具**，不是单纯游戏外挂。
+- 复查 APK 发现此前遗漏的 `assets/PTE`（第 12.5 节）：root shell dropper → 19.8MB zaka_pack 格机 ELF（RED 45，同 `t.me/KLEE_TUSI` 水印）。**游戏外挂功能是诱饵外壳，格机 ELF 是核心载荷。**
+- "5.6.0 版本"与 APK 内 `assets/changelog.json` 的版本体系（4.9.x 等）不同——changelog 为外挂模块版本，格机载荷随包分发、独立更新。
+- 鉴权域名 `w.t3data.net` / `t3yanzheng.com` 与「龙茶和平追踪」共用 → **格机家族与游戏外挂家族由同一运营者用同一鉴权基建支撑**。
+
+### 14.4 处置建议
+
+- 除第十三节已列频道/账号外，追加举报 `@liexnhuliaotian` / `@linxunkey` / `@LKZGL`。
+- 封禁 VICTORIOUS.apk SHA256 `e2cdff1c...543e`、`assets/PTE` SHA256 `9063bea5...d49c3`、内层 ELF SHA256 `44478d40...074aef`。
+- 已安装该 APK 的设备：卸载并清除 `/data/adb/VT内核配置/`、`/data/local/tmp/` 下 PTE 释放的临时 ELF；按格机家族流程检查分区完整性。
