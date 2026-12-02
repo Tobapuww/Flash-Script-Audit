@@ -57,7 +57,22 @@ python tools/unpack.py <sample> <out>     # 递归解包
 python tools/decrypt.py <stub> <out>      # 滚动XOR解密
 python tools/extract_ioc.py <elf>         # IOC提取
 python tools/apk_analyze.py <apk>         # APK分析
+python tools/ioc_export.py --format json # 把 C2-IOC.txt 导出为机器可读 IOC
 ```
+
+### IOC 机器可读导出
+
+`ioc_export.py` 把权威 IOC 清单（`ioc/C2-IOC.txt`）解析成纯文本指标，自动去重、跳过已澄清的"假 C2"（ping 靶子），可直接交给网关/EDR 使用：
+
+```bash
+python tools/ioc_export.py --format json     # JSON（默认）
+python tools/ioc_export.py --format csv      # CSV
+python tools/ioc_export.py --format yara     # YARA 规则
+python tools/ioc_export.py --format domains  # 去重域名列表
+python tools/ioc_export.py --format yara --output c2.yar
+```
+
+支持的类型：`wecom_webhook` / `dingtalk_webhook` / `pocketbase_endpoint` / `qq_group` / `telegram` / `ransom_domain` / `url` / `domain` / `webhook_key` / `webhook_token` / `qq_group_id`。只做文本解析，不联网、不执行样本。回归测试：`python -m unittest discover -s tools/tests -v`。
 
 完整方法论见 [tools/methodology.md](tools/methodology.md)。
 
