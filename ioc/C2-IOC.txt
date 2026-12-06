@@ -290,3 +290,53 @@ VT格机更新
 - 除第十三节已列频道/账号外，追加举报 `@liexnhuliaotian` / `@linxunkey` / `@LKZGL`。
 - 封禁 VICTORIOUS.apk SHA256 `e2cdff1c...543e`、`assets/PTE` SHA256 `9063bea5...d49c3`、内层 ELF SHA256 `44478d40...074aef`。
 - 已安装该 APK 的设备：卸载并清除 `/data/adb/VT内核配置/`、`/data/local/tmp/` 下 PTE 释放的临时 ELF；按格机家族流程检查分区完整性。
+
+
+---
+
+## 十五、新增四样本 IOC（2026-12-06，静态深度逆向）
+
+> 来源：对 `安全格机.sh`、`558安全版本.sh`、`龙茶adb安全格机.sh`、`雪花内核12月1日单透版.zip` 的纯静态分析。未执行样本、未访问其中的 URL。完整证据见 `reports/批量深度逆向_新增四样本.md`。
+
+### 15.1 封禁指纹（实算 SHA256）
+
+```
+安全格机.sh                外层 6,733,590 B      16f6a4da6c0dc40a328c54d83b7281bcc19466386c717ca78c5ceab90a76c5f8
+   └─ zaka_pack ELF       20,144,120 B          609c5a0443bc9ee0f9a904ddab2717b13c250cc437a58c74aef651d037538759   RED 33
+558安全版本.sh             外层 6,503,348 B      4c97c7d1097dc920866fed539c215be7cf2b2ceb6420557fc657ae2d4c611f94
+   └─ zaka_pack ELF       18,949,712 B          bbca574ead20f8be9b0303f083b53ca01da112cc80d10116cbef1039b47ec5e4   RED 45
+龙茶adb安全格机.sh          外层 3,832,391 B      661cf3f4cd30a0964bf19b54a6b178e90e20144bc612af9cb15ae47e8f146602
+   └─ FlashClean ELF      4,684,840 B           f5d39e8f993bcd67f7c587b52e6c29a14dce60bfd8d49d600d96f592efeb01f8   RED 26
+雪花内核12月1日单透版.zip    外层 16,761,482 B     31be952813d52d90b2ea7b34a7b5dbdb0a0c21e18ef39a4d91865baa93f95f92
+   ├─ 雪花公益辅助.sh     20,627,088 B          78ec9f6d26cffd8a9e926c73147be37d38b1ad86d6fd53aade9d0d2993b6ee9d   RED 14（裸 ELF）
+   ├─ TwTLoaderv1.51.sh  4,150,849 B           9ded73eaf42fc33a3af1170aa952e2e3de952bcb3b44ff089de078e5b41203a3   RED 16
+   ├─ TwTLoader 内层 ELF  4,443,656 B           11f6b46caa7ca7e2483a85acd08f0a6d1cf50a753891be433d7c56fbad12a77a   RED 6
+   ├─ TwT过验证.sh        541 B                 51b34277bab592f61e95a30e9cca776bc542b2cf9d9b10b2db509c7b25dff0d6
+   ├─ RT-dev(兼容性强).zip          1,762,584 B  bc14831e13dd1172b07c9cb7c4b291bae215e67017f2ed35b2bb09d74adb3496
+   ├─ RT-dev(过检测优化版).zip      2,664,313 B  15f69f0a30a1dc5c2998ddad50662eab60d15fc039ad9c321a9f9d5150580e15
+   ├─ dev增强版过检测.zip           1,984,301 B  f106f3f290fba06f0fdcaf4756f64db99318c12a5898c0c97ade0c40ac1362e1
+   └─ 公告必看.txt                  73 B         3ff7d9d93bfc529bdac70dbc7b07670d7576c9d250071da5acf638b0f054f3d5
+```
+
+### 15.2 家族归属
+
+- `安全格机.sh`、`558安全版本.sh` → **zaka_pack 通用格机底座**（累计 9 例）：`N9zaka_pack` + `t.me/KLEE_TUSI` + `BuildFrom_TG:@ENYouge` + 编译串 `97a699bf4812a18fb657c2779f5296a4`。`558安全版本` 额外命中 Magisk `/data/adb` x10。
+- `龙茶adb安全格机.sh` → **FlashClean 核心家族**：`format-wipe` x5、“擦除总分区 / 擦除完成 / 秒后自动重启 / 统计上报”中文文案、`t.me/YGWMK` x5、同一编译串；新打包器标记 `Made by Resign or Qiuyu Encrypt🇨🇳`，ADB 端口 `adb connect 127.0.0.1:$P` 远程投递。
+- `雪花内核12月1日单透版.zip` → **游戏外挂产品线**（与 VT 内核同生态）：KLEE_TUSI 水印 + 卡密账号，**未见格机载荷**，不要与格机家族混判。
+
+### 15.3 新增账号与话术
+
+```
+@XHNH000   — 雪花内核公告与主 ELF 内嵌卡密账号（鉴权/收款）
+@XHNB000   — 雪花内核主 ELF 内嵌备用卡密账号
+@USANDK    — 龙茶 adb 格机原帖 t.me/YGWMK/1243 标注的“原创频道”，新增举报账号
+输入的 Stellar 端口 + adb connect 127.0.0.1:$P — 龙茶 adb 格机的投递话术
+Made by Resign or Qiuyu Encrypt🇨🇳 — 新打包器分隔标记，可作为检测特征
+“此版本个闪存的ui一样 可以拿去吓吓朋友 / 格机版本很快发布了” — 龙茶 adb 原帖话术；实际样本已含 format-wipe 与擦除文案，属伪装
+```
+
+### 15.4 处置建议
+
+- 上述全部 SHA256 加入网关/EDR 黑名单；“安全”“公益”“558安全版本”等文件名不作为可信依据。
+- 将 `46`/`50` 行 `skip=N` 的 `su -c` gzip 自解压脚本、Resign or Qiuyu Encrypt 的 gzip+base64 ELF 释放链加入检测规则。
+- 已运行 #1/#2 的设备按 zaka_pack 流程检查分区与 9008 状态；已运行 #3 的设备按 FlashClean 流程检查 `/data/local/tmp/by_cibie_*.tmp` 并改密码；#4 按外挂处置并关注账号风险。
