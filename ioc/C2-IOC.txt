@@ -329,8 +329,10 @@ VT格机更新
 ```
 @XHNH000   — 雪花内核公告与主 ELF 内嵌卡密账号（鉴权/收款）
 @XHNB000   — 雪花内核主 ELF 内嵌备用卡密账号
+@USANDK    — 龙茶 adb 格机原帖 t.me/YGWMK/1243 标注的“原创频道”，新增举报账号
 输入的 Stellar 端口 + adb connect 127.0.0.1:$P — 龙茶 adb 格机的投递话术
 Made by Resign or Qiuyu Encrypt🇨🇳 — 新打包器分隔标记，可作为检测特征
+“此版本个闪存的ui一样 可以拿去吓吓朋友 / 格机版本很快发布了” — 龙茶 adb 原帖话术；实际样本已含 format-wipe 与擦除文案，属伪装
 ```
 
 ### 15.4 处置建议
